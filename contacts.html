@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us | Sweet Crumbs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+body{ background:linear-gradient(135deg,#fde0cf,#fff7f1); color:#4b2c20; }
+header{ display:flex; justify-content:space-between; align-items:center; padding:20px 60px; background:#f8c2a5; position:sticky; top:0; z-index:100; box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+header h2{ font-weight:700; font-size:28px;}
+nav a{ margin:0 15px; text-decoration:none; color:#4b2c20; font-weight:500; position:relative;}
+nav a::after{ content:''; position:absolute; width:0; height:2px; left:0; bottom:-4px; background:#c05a2b; transition:0.3s;}
+nav a:hover::after{ width:100%; }
+nav a:hover{ color:#8f3e1b; }
+
+section{ padding:80px 20px; display:flex; justify-content:center; align-items:center; }
+
+/* ===== CONTACT FORM ===== */
+.contact-form{
+  width:100%;
+  max-width:700px;
+  background:#fff;
+  padding:50px 40px;
+  border-radius:30px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  position:relative;
+  overflow:hidden;
+}
+.contact-form::before{
+  content:'';
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:linear-gradient(45deg,#c05a2b,#fde0cf);
+  border-radius:50%;
+  top:-150px;
+  right:-150px;
+  z-index:0;
+  opacity:0.15;
+}
+.contact-form h2{
+  text-align:center;
+  margin-bottom:40px;
+  font-size:40px;
+  z-index:1;
+  position:relative;
+}
+.contact-form form{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+  position:relative;
+  z-index:1;
+}
+.contact-form .input-group{
+  position:relative;
+}
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:15px 20px;
+  border-radius:15px;
+  border:2px solid #f3b89b;
+  outline:none;
+  font-size:16px;
+  transition:0.3s;
+  background:rgba(255,255,255,0.9);
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color:#c05a2b;
+  box-shadow:0 5px 15px rgba(192,90,43,0.3);
+}
+.contact-form label{
+  position:absolute;
+  left:20px;
+  top:15px;
+  color:#aaa;
+  font-size:16px;
+  pointer-events:none;
+  transition:0.3s;
+  background:#fff;
+  padding:0 5px;
+}
+.contact-form input:focus + label,
+.contact-form input:not(:placeholder-shown) + label,
+.contact-form textarea:focus + label,
+.contact-form textarea:not(:placeholder-shown) + label{
+  top:-10px;
+  left:15px;
+  color:#c05a2b;
+  font-size:14px;
+  font-weight:500;
+}
+
+/* Button */
+.contact-form button{
+  padding:15px 0;
+  background:linear-gradient(45deg,#c05a2b,#fde0cf);
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  transition:0.5s;
+  overflow:hidden;
+  position:relative;
+}
+.contact-form button::before{
+  content:'';
+  position:absolute;
+  width:0;
+  height:100%;
+  top:0;
+  left:0;
+  background:rgba(255,255,255,0.3);
+  transition:0.5s;
+}
+.contact-form button:hover::before{ width:100%; }
+.contact-form button:hover{ transform:scale(1.05); }
+
+/* Error / Success */
+.error{
+  color:red;
+  font-size:14px;
+  animation:shake 0.3s;
+}
+.success{
+  color:green;
+  font-size:16px;
+  text-align:center;
+  margin-bottom:10px;
+}
+@keyframes shake{
+  0%{ transform:translateX(0);}
+  25%{ transform:translateX(-5px);}
+  50%{ transform:translateX(5px);}
+  75%{ transform:translateX(-5px);}
+  100%{ transform:translateX(0);}
+}
+* Menu Items Hover & Click */
+.menu-item{
+  background:#fff7f1;
+  padding:15px 25px;
+  margin:10px 0;
+  border-radius:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-item:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ================== INFO ================== */
+.info{
+  text-align:center;
+  background:#f8c2a5;
+}
+.info h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    justify-content: center;
+    font-size: 36px;
+}
+/* ================== FOOTER ================== */
+footer{
+  background:#4b2c20;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* ================== MODAL ================== */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:1000;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  overflow:auto;
+}
+.modal-content{
+  background:#fff;
+  margin:10% auto;
+  padding:20px;
+  border-radius:20px;
+  max-width:800px;
+  animation:fadeIn 0.3s;
+}
+.modal-body{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:20px;
+}
+.modal-body img{
+  width:300px;
+  border-radius:15px;
+  object-fit:cover;
+}
+.modal-text{
+  flex:1;
+}
+.modal-text h3{
+  font-size:28px;
+  margin-bottom:10px;
+}
+.modal-text p{
+  font-size:16px;
+  color:#4b2c20;
+}
+
+/* VALID / INVALID BORDER */
+.valid{ border-color:green !important; }
+.invalid{ border-color:red !important; }
+
+/* RESPONSIVE */
+@media(max-width:768px){ .contact-form{ padding:40px 20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🍰 Sweet Crumbs</h2>
+  <nav>
+    <a href="baker.html">Home</a>
+    <a href="baker.html">Menu</a>
+    <a href="contacts.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+  <div class="contact-form">
+    <h2>Contact Us</h2>
+    <div id="formMessage" class="success"></div>
+    <form id="contactForm" onsubmit="return validateForm()">
+      <div class="input-group">
+        <input type="text" id="name" placeholder=" " required>
+        <label for="name">Full Name</label>
+        <div id="nameError" class="error"></div>
+      </div>
+      <div class="input-group">
+        <input type="email" id="email" placeholder=" " required>
+        <label for="email">Email</label>
+        <div id="emailError" class="error"></div>
+      </div>
+      <div class="input-group">
+        <input type="text" id="phone" placeholder=" " required>
+        <label for="phone">Phone Number</label>
+        <div id="phoneError" class="error"></div>
+      </div>
+      <div class="input-group">
+        <textarea id="message" placeholder=" " required></textarea>
+        <label for="message">Message</label>
+        <div id="messageError" class="error"></div>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+
+<footer>
+<p>© 2026 Sweet Crumbs Bakery | Designed by Muzammil</p>
+</footer>
+
+<script>
+function validateForm(){
+  let valid = true;
+  const name = document.getElementById('name');
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  const message = document.getElementById('message');
+
+  // Clear previous errors
+  document.getElementById('nameError').innerText='';
+  document.getElementById('emailError').innerText='';
+  document.getElementById('phoneError').innerText='';
+  document.getElementById('messageError').innerText='';
+  document.getElementById('formMessage').innerText='';
+
+  // Strong regex validations
+  const namePattern = /^[A-Za-z\s]{3,}$/;
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+  const phonePattern = /^(\+92|0)?3\d{2}\s?\d{7}$/;
+
+  // Name validation
+  if(name.value.trim() === ''){
+    document.getElementById('nameError').innerText='Name is required';
+    name.classList.add('invalid');
+    valid=false;
+  } else if(!name.value.trim().match(namePattern)){
+    document.getElementById('nameError').innerText='Enter valid name (only letters, min 3 chars)';
+    name.classList.add('invalid');
+    valid=false;
+  } else { name.classList.remove('invalid'); name.classList.add('valid'); }
+
+  // Email validation
+  if(email.value.trim() === ''){
+    document.getElementById('emailError').innerText='Email is required';
+    email.classList.add('invalid');
+    valid=false;
+  } else if(!email.value.trim().match(emailPattern)){
+    document.getElementById('emailError').innerText='Enter valid email';
+    email.classList.add('invalid');
+    valid=false;
+  } else { email.classList.remove('invalid'); email.classList.add('valid'); }
+
+  // Phone validation
+  if(phone.value.trim() === ''){
+    document.getElementById('phoneError').innerText='Phone is required';
+    phone.classList.add('invalid');
+    valid=false;
+  } else if(!phone.value.trim().match(phonePattern)){
+    document.getElementById('phoneError').innerText='Enter valid Pakistan number';
+    phone.classList.add('invalid');
+    valid=false;
+  } else { phone.classList.remove('invalid'); phone.classList.add('valid'); }
+
+  // Message validation
+  if(message.value.trim() === ''){
+    document.getElementById('messageError').innerText='Message is required';
+    message.classList.add('invalid');
+    valid=false;
+  } else if(message.value.trim().length < 10){
+    document.getElementById('messageError').innerText='Message should be at least 10 characters';
+    message.classList.add('invalid');
+    valid=false;
+  } else { message.classList.remove('invalid'); message.classList.add('valid'); }
+
+  if(valid){
+    document.getElementById('formMessage').innerText='✅ Your message has been sent successfully!';
+    document.getElementById('contactForm').reset();
+    name.classList.remove('valid'); email.classList.remove('valid'); phone.classList.remove('valid'); message.classList.remove('valid');
+    return false; // Prevent actual form submission
+  }
+
+  return false;
+}
+</script>
+
+</body>
+</html>

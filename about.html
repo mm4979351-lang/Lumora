@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us | LUMORA Beauty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<script src="index.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#f8f6fb;color:#333}
+
+/* HEADER */
+header{
+position:sticky;top:0;z-index:1000;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 40px;background:#fff;
+box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+.logo{font-size:26px;font-weight:600;color:#8b5fbf}
+nav{display:flex;gap:25px}
+nav a{
+text-decoration:none;color:#444;font-weight:500;
+padding:8px 12px;border-radius:20px;transition:.3s
+}
+nav a:hover,nav a.active{background:#f1e9ff;color:#8b5fbf}
+
+/* HERO */
+.about-hero{
+height:55vh;
+background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("img/modal1.jpg") center/cover no-repeat;
+display:flex;align-items:center;justify-content:center;
+text-align:center;color:#fff
+}
+.about-hero h1{font-size:48px}
+.about-hero p{max-width:600px;margin-top:10px}
+
+/* ABOUT */
+.about-section{padding:80px 20px}
+.about-container{
+max-width:1100px;margin:auto;
+display:grid;grid-template-columns:1fr 1fr;
+gap:50px;align-items:center
+}
+.about-image img{
+width:100%;height:420px;object-fit:cover;
+border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.15)
+}
+.about-content h2{font-size:34px;margin-bottom:15px}
+.about-content p{font-size:15px;color:#666;line-height:1.8;margin-bottom:15px}
+
+/* CATEGORY SHOWCASE */
+.categories{
+padding:80px 20px;background:#fff
+}
+.categories h2{text-align:center;font-size:32px;margin-bottom:10px}
+.categories p{text-align:center;color:#777;margin-bottom:40px}
+
+.cat-grid{
+max-width:1100px;margin:auto;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:30px
+}
+.cat-card{
+background:#f8f6fb;
+border-radius:25px;overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+transition:.35s;text-align:center
+}
+.cat-card:hover{transform:translateY(-10px)}
+.cat-card img{
+width:100%;height:200px;object-fit:cover
+}
+.cat-card h3{
+padding:15px;font-size:18px;color:#8b5fbf
+}
+.cat-card p{
+padding:0 15px 20px;font-size:14px;color:#555
+}
+
+/* STATS */
+.stats{padding:60px 20px}
+.stats-grid{
+max-width:1100px;margin:auto;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;text-align:center
+}
+.stat{background:#fff;padding:25px;border-radius:20px}
+.stat h3{font-size:32px;color:#8b5fbf}
+.stat p{font-size:14px;color:#555}
+
+/* FOOTER */
+footer{
+background:linear-gradient(135deg,#8b5fbf,#c77dff);
+color:#fff;padding:50px 20px
+}
+.footer-grid{
+max-width:1100px;margin:auto;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px
+}
+footer a{display:block;color:#fff;opacity:.85;text-decoration:none;margin-bottom:6px}
+footer a:hover{opacity:1}
+.copy{text-align:center;margin-top:25px;font-size:14px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.about-container{grid-template-columns:1fr}
+.about-image img{height:300px}
+}
+@media(max-width:600px){
+.about-hero h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LUMORA</div>
+
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+     <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="" id="catToggle">Categories ▾</a>
+      <div class="dropdown-menu" id="catMenu">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+ <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+     <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggleMobile">Categories <i class="fa-solid fa-equals"></i></a>
+      <div class="dropdown-menu" id="catMenuMobile">
+       <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search products">
+  </div>
+
+  <div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</header>
+
+<section class="about-hero">
+<div>
+<h1>About Lumora</h1>
+<p>Luxury skincare & beauty inspired by nature and science</p>
+</div>
+</section>
+
+<section class="about-section">
+<div class="about-container">
+<div class="about-image">
+<img src="img/mmodal.jpg" alt="">
+</div>
+<div class="about-content">
+<h2>Who We Are</h2>
+<p>
+Lumora is a premium beauty brand offering skincare, haircare,
+lip care and body care solutions for glowing confidence.
+</p>
+<p>
+Our products are dermatologist tested, cruelty-free
+and enriched with clean ingredients.
+</p>
+</div>
+</div>
+</section>
+
+<!-- CATEGORY IMAGES -->
+<section class="categories">
+<h2>Our Beauty Categories</h2>
+<p>Care crafted for every part of you</p>
+
+<div class="cat-grid">
+<div class="cat-card">
+    <a href="skincare.html">
+<img src="img/skin.jpg">
+<a href="skincare.html"></a>
+<h3>Skincare</h3>
+<p>Cleansers, serums & moisturizers for healthy glowing skin.</p>
+</div>
+
+<div class="cat-card">
+<img src="img/hair.jpg">
+<a href="haircare.html"></a>
+<h3>Hair Care</h3>
+<p>Strength, shine & nourishment for every hair type.</p>
+</div>
+
+<div class="cat-card">
+<img src="img/lip care.jpg">
+<a href="lip .html"></a>
+<h3>Lip Care</h3>
+<p>Soft, hydrated and beautifully nourished lips.</p>
+</div>
+
+<div class="cat-card">
+<img src="img/body.jpg">
+<a href="body.html"></a>
+<h3>Body Care</h3>
+<p>Complete care for smooth, radiant body skin.</p>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="stats-grid">
+<div class="stat"><h3>25K+</h3><p>Happy Customers</p></div>
+<div class="stat"><h3>120+</h3><p>Products</p></div>
+<div class="stat"><h3>5+</h3><p>Years Experience</p></div>
+<div class="stat"><h3>98%</h3><p>Positive Reviews</p></div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h4>Categories</h4>
+<a href="skincare.html">Skincare</a>
+<a href="haircare.html">Haircare</a>
+<a href="lip .html">Lip Care</a>
+<a href="body.html">Body Care</a>
+</div>
+<div>
+<h4>Support</h4>
+<a href="#">FAQ</a>
+<a href="#">Shipping</a>
+<a href="#">Returns</a>
+</div>
+<div>
+<h4>Follow Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Pinterest</a>
+</div>
+</div>
+<p class="copy">© 2025 Lumora Beauty. All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>

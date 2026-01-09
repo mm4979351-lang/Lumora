@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LUMORA Beauty Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="index.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#f6f4fb;color:#333}
+
+
+
+/* ===== HEADER ===== */
+header{
+position:sticky;top:0;z-index:1000;
+display:flex;align-items:center;justify-content:space-between;
+padding:16px 40px;background:#fff;
+box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+.logo{font-size:28px;font-weight:600;color:#8b5fbf}
+nav{display:flex;gap:25px;align-items:center;position:relative}
+
+/* Navbar links */
+nav a{
+text-decoration:none;color:#444;font-weight:500;transition:.3s;
+padding:8px 10px;
+}
+nav a:hover{color:#8b5fbf}
+
+/* Dropdown */
+.dropdown{position:relative;cursor:pointer}
+.dropdown-menu{
+position:absolute;top:45px;left:0;background:#fff;padding:10px 0;border-radius:12px;
+display:none;opacity:0;transform:translateY(-15px);transition:0.3s ease;
+box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:180px;z-index:1000;
+}
+.dropdown-menu a{
+display:block;padding:10px 20px;color:#444;text-decoration:none;transition:.3s;
+}
+.dropdown-menu a:hover{background:#f1e9ff;color:#8b5fbf}
+.dropdown-menu.show{display:block;opacity:1;transform:translateY(0)}
+
+/* Hamburger for mobile */
+.hamburger{
+display:none;
+flex-direction:column;
+cursor:pointer;
+gap:4px;
+}
+.hamburger span{
+width:25px;
+height:3px;
+background:#444;
+border-radius:3px;
+transition:.3s;
+}
+
+/* Mobile menu */
+.mobile-menu{
+display:none;
+position:absolute;
+top:65px;
+left:0;
+width:100%;
+background:#fff;
+flex-direction:column;
+padding:15px 0;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+.mobile-menu a{
+padding:10px 20px;
+border-bottom:1px solid #f1f1f1;
+}
+
+/* SEARCH */
+.search-box input{
+padding:6px 14px;border-radius:25px;border:1px solid #ccc;outline:none;font-size:14px;width:160px;
+transition:.3s}
+.search-box input:focus{width:220px;border-color:#8b5fbf}
+
+/* CART BUTTON */
+.cart-btn{
+background:linear-gradient(135deg,#8b5fbf,#c77dff);
+color:#fff;padding:8px 16px;border-radius:25px;cursor:pointer;font-size:14px;transition:.3s;
+box-shadow:0 6px 15px rgba(139,95,191,.3)}
+.cart-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(139,95,191,.5)}
+
+
+/* HERO */
+.hero{
+height:70vh;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+background:radial-gradient(circle at top,#efe4ff,#fff)
+}
+.hero h1{font-size:46px}
+.hero span{color:#8b5fbf}
+
+/* SECTION */
+section{padding:80px 20px}
+h2{text-align:center;font-size:34px}
+.sub{text-align:center;color:#777;margin:10px 0 40px}
+
+/* PRODUCTS */
+.grid{
+max-width:1100px;margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:28px
+}
+.card{
+background:#fff;border-radius:24px;
+padding:20px;text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+transition:.35s
+}
+.card:hover{transform:translateY(-10px)}
+.card img{
+width:100%;height:160px;
+object-fit:cover;border-radius:18px
+}
+.price{font-weight:600;margin:6px 0}
+.btn{
+padding:9px 22px;
+border-radius:30px;
+background:#8b5fbf;color:#fff;
+border:none;cursor:pointer;
+transition:.3s;
+}
+.btn:hover{background:#6a3fa6}
+
+/* CART */
+.cart{
+position:fixed;right:-420px;top:0;
+width:380px;height:100vh;
+background:#fff;
+box-shadow:-10px 0 30px rgba(0,0,0,.15);
+padding:20px;transition:.4s;z-index:2000
+}
+.cart.active{right:0}
+.cart h3{text-align:center;margin-bottom:20px;font-size:20px;font-weight:600}
+
+/* CART ITEM */
+.cart-item{
+position:relative;
+display:flex;justify-content:space-between;align-items:center;
+margin:12px 0;padding:12px;background:#f5f0fa;border-radius:12px;
+font-size:14px
+}
+.cart-item div{display:flex;flex-direction:column}
+.cart-item b{margin-bottom:6px;color:#8b5fbf}
+.cart-item button{
+padding:4px 10px;margin:0 5px;border:none;
+background:#8b5fbf;color:#fff;border-radius:6px;
+cursor:pointer;transition:.3s
+}
+.cart-item button:hover{background:#6a3fa6}
+/* CROSS REMOVE BUTTON */
+.cart-item .remove{
+position:absolute;top:8px;right:8px;
+cursor:pointer;color:#fff;
+background:red;padding:2px 6px;
+border-radius:50%;font-size:12px;
+transition:.3s;
+}
+.cart-item .remove:hover{background:#cc0000}
+/* SEARCH */
+.search-box input{
+padding:6px 14px;border-radius:25px;border:1px solid #ccc;outline:none;font-size:14px;width:160px;
+transition:.3s}
+.search-box input:focus{width:220px;border-color:#8b5fbf}
+
+/* CART BUTTON */
+.cart-btn{
+background:linear-gradient(135deg,#8b5fbf,#c77dff);
+color:#fff;padding:8px 16px;border-radius:25px;cursor:pointer;font-size:14px;transition:.3s;
+box-shadow:0 6px 15px rgba(139,95,191,.3)}
+.cart-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(139,95,191,.5)}
+
+/* ================= HERO ================= */
+.hero{
+min-height:70vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:40px;
+padding:60px 40px;
+background:radial-gradient(circle at top,#efe4ff,#fff);
+}
+.hero h1{font-size:48px}
+.hero span{color:#8b5fbf}
+.hero p{color:#666;margin:15px 0;max-width:450px}
+.hero img{
+width:100%;max-height:420px;
+object-fit:cover;border-radius:30px;
+box-shadow:0 25px 50px rgba(0,0,0,.18)
+}
+.btn{
+padding:7px 20px;border-radius:25px;
+background:#8b5fbf;color:#fff;
+border:none;cursor:pointer;
+transition:.3s;font-size:14px
+}
+.btn:hover{background:#6a3fa6}
+
+/* SECTIONS */
+section{padding:70px 20px}
+h2{text-align:center;font-size:32px;margin-bottom:8px}
+.sub{text-align:center;color:#777;margin-bottom:30px}
+
+/* MODAL */
+.modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;
+z-index:3000
+}
+.modal-box{
+background:#fff;padding:30px;border-radius:20px;text-align:center;width:320px
+}
+
+/* FOOTER */
+footer{
+background:linear-gradient(135deg,#8b5fbf,#c77dff);
+color:#fff;padding:50px 20px
+}
+.footer-grid{
+max-width:1100px;margin:auto;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px
+}
+footer h4{margin-bottom:15px}
+footer a{display:block;color:#fff;opacity:.85;text-decoration:none;margin-bottom:6px}
+footer a:hover{opacity:1}
+.copy{text-align:center;margin-top:25px;font-size:14px}
+
+/* CART ITEM */
+.cart-item{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0;
+  padding:12px;
+  background:#f5f0fa;
+  border-radius:12px;
+  font-size:14px;
+}
+
+.cart-item div{display:flex;flex-direction:column}
+.cart-item b{margin-bottom:6px;color:#8b5fbf}
+
+/* QTY BUTTONS */
+.cart-item button{
+  padding:4px 10px;
+  margin:0 5px;
+  border:none;
+  background:#8b5fbf;
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+  transition:.3s;
+}
+.cart-item button:hover{background:#6a3fa6}
+
+/* REMOVE / CROSS BUTTON */
+.cart-item .remove{
+  position:absolute;
+  top:8px;
+  right:8px;
+  cursor:pointer;
+  color:#fff;
+  background:red;
+  padding:2px 6px;
+  border-radius:50%;
+  font-size:12px;
+  transition:.3s;
+}
+.cart-item .remove:hover{background:#cc0000}
+
+footer a{color:#fff;text-decoration:none;display:block;margin-bottom:8px}
+.copy{text-align:center;margin-top:20px;font-size:14px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LUMORA</div>
+
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+     <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggle">Categories ▾</a>
+      <div class="dropdown-menu" id="catMenu">
+         <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+        <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggleMobile">Categories <i class="fa-solid fa-equals"></i></a>
+      <div class="dropdown-menu" id="catMenuMobile">
+         <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search products">
+  </div>
+
+  <div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</header>
+
+<section class="hero">
+<h1>Your <span>hair</span> Deserve Care</h1>
+<p>Premium hair care solutions for strong, shiny & healthy hair</p>
+</section>
+
+<section>
+<h2>Hair Care Products</h2>
+<p class="sub">Trusted solutions for every hair type</p>
+
+<div class="grid" id="products"></div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Your Cart <span onclick="toggleCart()">✖</span></h3>
+<div id="cartItems"></div>
+<p>Total: $<span id="total">0</span></p>
+<button class="btn" onclick="checkout()">Place Order</button>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h2>🎉 Thank You!</h2>
+<p>Your order has been placed successfully</p>
+<button class="btn" onclick="closeModal()">Continue Shopping</button>
+</div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="produt.html">Product Compare</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h4>Categories</h4>
+<a href="skincare.html">Skincare</a>
+<a href="haircare.html">Haircare</a>
+<a href="lip .html">Lip Care</a>
+<a href="body.html">Body Care</a>
+</div>
+<div>
+<h4>Support</h4>
+<a href="#">FAQ</a>
+<a href="#">Shipping</a>
+<a href="#">Returns</a>
+</div>
+<div>
+<h4>Follow Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Pinterest</a>
+</div>
+</div>
+<p class="copy">© 2025 Lumora Beauty. All rights reserved.</p>
+</footer>
+
+
+<script>
+let cart = [];
+
+// Skincare products with images (img folder)
+const productData = [
+ {category:"hair", name:"Nourishing Hair Oil", price:22, image:"img/hair oil.jpg"},
+  {category:"hair", name:"Anti Hair Fall Shampoo", price:24, image:"img/shampoo.jpg"},
+  {category:"hair", name:"Keratin Smooth Conditioner", price:26, image:"img/conditioner.jpg"},
+  {category:"hair", name:"Repair & Shine Hair Mask", price:28, image:"img/hair mask.jpg"},
+  {category:"hair", name:"Onion Growth Hair Serum", price:30, image:"img/hair serum.jpg"},
+  {category:"hair", name:"Anti-Dandruff Shampoo", price:23, image:"img/dandruff.jpg"},
+  {category:"hair", name:"Leave-In Hair Cream", price:25, image:"img/leave.jpg"},
+  {category:"hair", name:"Heat Protection Hair Spray", price:27, image:"img/spray.jpg"},
+  {category:"hair", name:"Biotin Strengthening Shampoo", price:26, image:"img/biotin shampoo.jpg"},
+  {category:"hair", name:"Argan Oil Repair Conditioner", price:28, image:"img/hair conditioner.jpg"},
+  {category:"hair", name:"Scalp Detox Scrub", price:24, image:"img/scrub.jpg"},
+  {category:"hair", name:"Coconut Milk Hair Mask", price:29, image:"img/coconut mask.jpg"},
+  {category:"hair", name:"Anti-Frizz Hair Serum", price:31, image:"img/frizz serum.jpg"},
+  {category:"hair", name:"Volumizing Hair Spray", price:22, image:"img/volume spray.jpg"},
+  {category:"hair", name:"Herbal Growth Shampoo", price:25, image:"img/herbal shampoo.jpg"},
+  {category:"hair", name:"Protein Repair Hair Cream", price:27, image:"img/protein cream.jpg"},
+  {category:"hair", name:"Aloe Vera Cooling Hair Gel", price:21, image:"img/aloe cream.jpg"},
+  {category:"hair", name:"Charcoal Scalp Cleanser", price:26, image:"img/charcoal scalp.jpg"},
+  {category:"hair", name:"Intense Damage Repair Serum", price:34, image:"img/damage hair.jpg"},
+  {category:"hair", name:"Silk Smooth Hair Mist", price:23, image:"img/hair mist.jpg"},
+  {category:"hair", name:"Onion & Black Seed Oil", price:28, image:"img/onion oil.jpg"},
+  {category:"hair", name:"Daily Moisture Hair Lotion", price:24, image:"img/hair lotion.jpg"},
+  {category:"hair", name:"Keratin Therapy Hair Mask", price:32, image:"img/keratin mask.jpg"},
+  {category:"hair", name:"Split End Repair Serum", price:29, image:"img/split end.jpg"},
+  {category:"hair", name:"Cooling Mint Scalp Tonic", price:26, image:"img/tonic.jpg"}
+];
+
+const productsDiv = document.getElementById("products");
+
+// Render products
+function renderProducts(list){
+  productsDiv.innerHTML = "";
+  list.forEach(p=>{
+    productsDiv.innerHTML += `
+      <div class="card">
+        <img src="${p.image}" alt="${p.name}">
+        <h4>${p.name}</h4>
+        <p class="price">$${p.price}</p>
+        <button class="btn" onclick='addToCart(${JSON.stringify(p)})'>
+          Add to Cart
+        </button>
+      </div>
+    `;
+  });
+}
+
+renderProducts(productData);
+
+
+// Add to cart
+function addToCart(product){
+let existing=cart.find(item=>item.name===product.name);
+if(existing){existing.qty+=1;}else{cart.push({...product,qty:1});}
+updateCart();
+}
+
+// Update cart
+function updateCart(){
+document.getElementById("count").innerText=cart.reduce((acc,i)=>acc+i.qty,0);
+const cartItems=document.getElementById("cartItems");
+cartItems.innerHTML="";
+let total=0;
+cart.forEach((item,i)=>{
+total+=item.price*item.qty;
+cartItems.innerHTML+=`
+<div class="cart-item">
+<div>
+<b>${item.name}</b>
+Qty: <button onclick="changeQty(${i},-1)">−</button> ${item.qty} <button onclick="changeQty(${i},1)">+</button>
+</div>
+<div>$${item.price*item.qty}</div>
+<span class="remove" onclick="removeItem(${i})">✖</span>
+</div>`;});
+document.getElementById("total").innerText=total;
+}
+
+// Change quantity
+function changeQty(i,delta){
+cart[i].qty+=delta;
+if(cart[i].qty<1) cart[i].qty=1;
+updateCart();
+}
+
+// Remove single item
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+// Toggle cart panel
+function toggleCart(forceClose){
+const cartEl=document.getElementById("cart");
+if(forceClose===false){cartEl.classList.remove("active");return;}
+cartEl.classList.toggle("active");
+}
+
+// Place order
+function placeOrder(){
+if(cart.length===0){alert("Cart is empty");return;}
+cart=[];
+updateCart();
+toggleCart();
+document.getElementById("modal").style.display="flex";
+}
+
+// Close modal
+function closeModal(){document.getElementById("modal").style.display="none";}
+
+// Search
+document.getElementById("search").addEventListener("input",e=>{
+const value=e.target.value.toLowerCase();
+const filtered=productData.filter(p=>p.name.toLowerCase().includes(value));
+renderProducts(filtered);
+});
+// Add to cart
+function addToCart(product){
+  let existing = cart.find(item => item.name === product.name);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({...product, qty:1});
+  }
+  updateCart();
+}
+
+// Update cart
+function updateCart(){
+  document.getElementById("count").innerText = cart.reduce((acc,i)=>acc+i.qty,0);
+  const cartItems = document.getElementById("cartItems");
+  cartItems.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    total += item.price * item.qty;
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <b>${item.name}</b>
+          Qty: <button onclick="changeQty(${i},-1)">−</button> ${item.qty} <button onclick="changeQty(${i},1)">+</button>
+        </div>
+        <div>$${item.price*item.qty}</div>
+        <span class="remove" onclick="removeItem(${i})">✖</span>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+// Remove single item from cart
+function removeItem(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+</script>
+<script src="index.js"></script>
+</body>
+</html>

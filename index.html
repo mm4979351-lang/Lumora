@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LUMORA | Premium Beauty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="products.css">
+<script src="products.js"></script>
+</head>
+<body>
+<style>
+ /* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#f8f6fb;color:#333;line-height:1.6}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 40px;
+  background:#fff;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  flex-wrap:wrap;
+}
+.logo{font-size:28px;font-weight:600;color:#8b5fbf}
+nav{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
+
+/* Navbar links */
+nav a{ text-decoration:none;color:#444;font-weight:500;transition:.3s;padding:8px 10px }
+nav a:hover{color:#8b5fbf}
+
+/* Dropdown */
+.dropdown{position:relative;cursor:pointer}
+.dropdown-menu{
+  position:absolute;
+  top:45px; left:0;
+  background:#fff; padding:10px 0; border-radius:12px;
+  display:none; opacity:0; transform:translateY(-15px);
+  transition:0.3s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  min-width:180px; z-index:1000;
+}
+.dropdown-menu a{ display:block; padding:10px 20px; color:#444; text-decoration:none; transition:.3s }
+.dropdown-menu a:hover{background:#f1e9ff;color:#8b5fbf}
+.dropdown-menu.show{display:block;opacity:1;transform:translateY(0)}
+
+/* Hamburger */
+.hamburger{ display:none; flex-direction:column; cursor:pointer; gap:4px }
+.hamburger span{ width:25px; height:3px; background:#444; border-radius:3px; transition:.3s }
+
+/* Mobile menu */
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  position:absolute; top:65px; left:0; width:100%;
+  background:#fff; padding:15px 0;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+.mobile-menu a{ padding:10px 20px; border-bottom:1px solid #f1f1f1 }
+
+/* SEARCH */
+.search-box input{
+  padding:6px 14px; border-radius:25px; border:1px solid #ccc;
+  outline:none; font-size:14px; width:160px; transition:.3s
+}
+.search-box input:focus{width:220px; border-color:#8b5fbf}
+
+/* CART BUTTON */
+.cart-btn{
+  background:linear-gradient(135deg,#8b5fbf,#c77dff);
+  color:#fff;
+  padding:8px 16px;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:14px;
+  transition:.3s;
+  box-shadow:0 6px 15px rgba(139,95,191,.3);
+}
+.cart-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(139,95,191,.5);
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:70vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:40px;
+  padding:60px 40px;
+  background:radial-gradient(circle at top,#efe4ff,#fff);
+}
+.hero h1{font-size:48px}
+.hero span{color:#8b5fbf}
+.hero p{color:#666;margin:15px 0;max-width:450px}
+.hero img{
+  width:100%; max-height:420px;
+  object-fit:cover; border-radius:30px;
+  box-shadow:0 25px 50px rgba(0,0,0,.18);
+}
+
+/* BUTTONS */
+.btn{
+  padding:7px 20px; border-radius:25px; background:#8b5fbf;
+  color:#fff; border:none; cursor:pointer;
+  transition:.3s; font-size:14px
+}
+.btn:hover{background:#6a3fa6}
+
+/* SECTIONS */
+section{padding:70px 20px}
+h2{text-align:center;font-size:32px;margin-bottom:8px}
+.sub{text-align:center;color:#777;margin-bottom:30px}
+
+/* GRID CARDS */
+.grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+.card{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(8px);
+  border-radius:22px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  transition:.35s;
+}
+.card:hover{transform:translateY(-10px) scale(1.03)}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:16px;margin-bottom:10px}
+.card h3{margin:8px 0;font-size:16px}
+.price{font-weight:600;font-size:16px;margin-bottom:10px}
+
+/* Explore button */
+.explore{
+  background:#fff;
+  color:#8b5fbf;
+  border:2px solid #8b5fbf;
+  margin:15px auto 0;
+  display:block;
+  width:160px;
+  text-decoration: none;
+  text-align:center;
+  font-weight:500;
+  transition:.3s;
+}
+.explore:hover{
+  background:#8b5fbf;
+  color:#fff;
+}
+
+/* CART */
+.cart{
+  position:fixed;
+  right:-380px; top:0; width:360px; height:100%;
+  background:#fff; padding:22px; transition:.4s; z-index:2000;
+  box-shadow:-10px 0 30px rgba(0,0,0,.3); overflow-y:auto
+}
+.cart.open{right:0}
+.cart h3{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:10px 0;padding:8px;background:#f5f0fa;border-radius:12px;
+  font-size:14px
+}
+.qty button{
+  background:#8b5fbf;color:#fff;border:none;padding:3px 8px;border-radius:6px;margin:0 2px;
+  cursor:pointer;transition:.3s;font-size:12px
+}
+.qty button:hover{background:#6a3fa6}
+.remove{
+  cursor:pointer;color:#fff;background:red;padding:2px 6px;border-radius:6px;font-size:12px;margin-left:5px
+}
+.remove:hover{background:#cc0000}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:none;justify-content:center;align-items:center;z-index:3000
+}
+.modal-box{
+  background:#fff;padding:35px;border-radius:25px;text-align:center;
+  width:90%; max-width:400px;
+}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(135deg,#8b5fbf,#c77dff);
+  color:#fff;padding:50px 20px
+}
+.footer-grid{
+  max-width:1100px;margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:30px
+}
+footer h4{margin-bottom:15px}
+footer a{display:block;color:#fff;opacity:.85;text-decoration:none;margin-bottom:6px}
+footer a:hover{opacity:1}
+.copy{text-align:center;margin-top:25px;font-size:14px}
+
+/* ===== MEDIA QUERIES ===== */
+
+/* Tablets */
+@media(max-width:991px){
+  nav{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{display:flex;flex-direction:column;}
+  .mobile-menu .dropdown-menu{position:static;transform:none;opacity:1;box-shadow:none;}
+  .search-box input{width:140px;}
+  .hero{grid-template-columns:1fr; text-align:center; padding:40px 20px;}
+  .hero img{max-height:300px; margin-top:20px;}
+  .grid{gap:20px;}
+}
+
+/* Phones */
+@media(max-width:600px){
+  .hero h1{font-size:28px;}
+  .hero p{font-size:14px;max-width:100%;margin:10px auto;}
+  .btn.explore{padding:10px 20px;font-size:14px;width:140px;}
+  .grid{gap:15px;}
+  header{padding:12px 20px;}
+  .cart{width:90%;}
+  .modal-box{width:95%;padding:25px;}
+}
+
+</style>
+<header>
+  <div class="logo">LUMORA</div>
+
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+      <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggle">Categories ▾</a>
+      <div class="dropdown-menu" id="catMenu">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="dropdown">
+      <a href="#" id="catToggleMobile">Categories <i class="fa-solid fa-equals"></i></a>
+      <div class="dropdown-menu" id="catMenuMobile">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search products">
+  </div>
+
+  <div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>Glow With <span>Confidence</span></h1>
+<p>Premium skincare & beauty products crafted with love.</p>
+<button class="btn">Shop Now</button>
+</div>
+<img src="img/m1.jpg" alt="">
+</section>
+
+
+<section id="skin">
+<h2>Skincare</h2>
+<p class="sub">Healthy glowing skin essentials</p>
+<div class="grid" id="skinGrid"></div>
+<div class="explore-wrapper">
+  <a href="skincare.html" class="btn explore">Explore More</a>
+</div>
+
+
+</section>
+
+<section id="hair">
+<h2>Haircare</h2>
+<p class="sub">Strong, shiny & smooth hair</p>
+<div class="grid" id="hairGrid"></div>
+<div class="explore-wrapper">
+  <a href="haircare.html" class="btn explore">Explore More</a>
+</div>
+
+</section>
+
+<section id="lip">
+<h2>Lip Care</h2>
+<p class="sub">Soft & nourished lips</p>
+<div class="grid" id="lipGrid"></div>
+<div class="explore-wrapper">
+  <a href="lip .html" class="btn explore">Explore More</a>
+</div>
+
+</section>
+
+<section id="body">
+<h2>Body Care</h2>
+<p class="sub">Total body nourishment</p>
+<div class="grid" id="bodyGrid"></div>
+<div class="explore-wrapper">
+  <a href="body.html" class="btn explore">Explore More</a>
+</div>
+<!-- LUMORA VS OTHER BRANDS -->
+<div class="compare-lumora">
+  <h2>Why Choose Lumora Over Other Brands</h2>
+  <div class="compare-box-grid">
+
+    <!-- LUMORA -->
+    <div class="card brand">
+      <h3>LUMORA</h3>
+      <img src="img/lumora.png">
+      <ul>
+        <li><span class="tick">✔</span> Dermatologically tested & safe for sensitive skin</li>
+        <li><span class="tick">✔</span> Enriched with Vitamin C, Hyaluronic Acid & Niacinamide</li>
+        <li><span class="tick">✔</span> No parabens, sulfates or harsh chemicals</li>
+        <li><span class="tick">✔</span> Cruelty-free & ethically sourced ingredients</li>
+        <li><span class="tick">✔</span> Fast absorbing, non-greasy formula</li>
+        <li><span class="tick">✔</span> Suitable for all skin types</li>
+        <li><span class="tick">✔</span> Visible glow & skin repair results</li>
+      </ul>
+    </div>
+
+    <!-- OTHER BRANDS -->
+    <div class="card">
+      <h3>Other Brands</h3>
+      <img src="img/other.jpg">
+      <ul>
+        <li><span class="cross">✖</span> Often tested with harsh chemical combinations</li>
+        <li><span class="cross">✖</span> Limited active ingredients concentration</li>
+        <li><span class="cross">✖</span> May contain parabens & artificial fragrance</li>
+        <li><span class="cross">✖</span> Not always cruelty-free</li>
+        <li><span class="cross">✖</span> Heavy texture & slow absorption</li>
+        <li><span class="cross">✖</span> Not suitable for sensitive skin</li>
+        <li><span class="cross">✖</span> Results take longer to appear</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Your Cart <span onclick="toggleCart()">✖</span></h3>
+<div id="cartItems"></div>
+<p>Total: $<span id="total">0</span></p>
+<button class="btn" onclick="checkout()">Place Order</button>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h2>🎉 Thank You!</h2>
+<p>Your order has been placed successfully</p>
+<button class="btn" onclick="closeModal()">Continue Shopping</button>
+</div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="produt.html">Product Compare</a>
+<a href="contact.html
+">Contact</a>
+</div>
+<div>
+<h4>Categories</h4>
+<a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+</div>
+<div>
+<h4>Support</h4>
+<a href="#">FAQ</a>
+<a href="#">Shipping</a>
+<a href="#">Returns</a>
+</div>
+<div>
+<h4>Follow Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Pinterest</a>
+</div>
+</div>
+<p class="copy">© 2025 Lumora Beauty. All rights reserved.</p>
+</footer>
+
+<script>
+// Products and cart with images
+const products = {
+  skin: [
+    {name:"Vitamin C Serum", price:20, img:"img/vitamin c.jpg"},
+    {name:"Glow Moisturizer", price:22, img:"img/moisturizer.jpg"},
+    {name:"Night Repair Cream", price:24, img:"img/repair.jpg"}
+  ],
+  hair: [
+    {name:"Hair Oil", price:20, img:"img/hair oil.jpg"},
+    {name:"Anti Hairfall Shampoo", price:22, img:"img/shampoo.jpg"},
+    {name:"Conditioner", price:24, img:"img/condinar.jpg"}
+  ],
+  lip: [
+    {name:"Lip Balm", price:20, img:"img/lip.jpg"},
+    {name:"Lip Scrub", price:22, img:"img/lip1.jpg"},
+    {name:"Matte Lipstick", price:24, img:"img/lip2.jpg"}
+  ],
+  body: [
+    {name:"Body Lotion", price:20, img:"img/lotion.jpg"},
+    {name:"Body Butter", price:22, img:"img/butter.jpg"},
+    {name:"Body Wash", price:24, img:"img/body wash.jpg"}
+  ]
+};
+
+let cart=[];
+
+function render(cat,el){
+  el.innerHTML="";
+  products[cat].forEach((item,i)=>{
+    el.innerHTML+=`
+      <div class="card">
+        <img src="${item.img}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p class="price">$${item.price}</p>
+        <button class="btn small" onclick="addToCart('${item.name}',${item.price},'${item.img}')">Add ✚</button>
+      </div>`;
+  });
+}
+
+render("skin",skinGrid);
+render("hair",hairGrid);
+render("lip",lipGrid);
+render("body",bodyGrid);
+
+function addToCart(name,price,img){
+  let existing = cart.find(i=>i.name===name);
+  if(existing){existing.qty+=1;}
+  else{cart.push({name,price,qty:1,img});}
+  updateCart();
+}
+
+function updateCart(){
+  const countEl=document.getElementById("count");
+  const cartItems=document.getElementById("cartItems");
+  const totalEl=document.getElementById("total");
+  countEl.innerText=cart.reduce((acc,i)=>acc+i.qty,0);
+  cartItems.innerHTML="";
+  let sum=0;
+  cart.forEach((i,index)=>{
+    sum+=i.price*i.qty;
+    cartItems.innerHTML+=`
+      <div class="cart-item">
+        <div>
+          <img src="${i.img}" width="50" height="50" style="border-radius:8px; margin-right:5px;">
+          ${i.name} $${i.price} 
+          <div class="qty">Qty: <button onclick="changeQty(${index},-1)">−</button> ${i.qty} <button onclick="changeQty(${index},1)">+</button></div>
+        </div>
+        <span class="remove" onclick="removeItem(${index})">✖</span>
+      </div>`;
+  });
+  totalEl.innerText=sum;
+}
+function toggleCart(){document.getElementById("cart").classList.toggle("open")}
+function changeQty(i,delta){cart[i].qty+=delta;if(cart[i].qty<1)cart[i].qty=1;updateCart();}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function checkout(){if(cart.length===0){alert("Cart empty"); return;}cart=[];updateCart();toggleCart();document.getElementById("modal").style.display="flex";}
+function closeModal(){document.getElementById("modal").style.display="none";}
+
+// Search filter
+document.getElementById("search").addEventListener("input",e=>{
+let val=e.target.value.toLowerCase();
+Object.keys(products).forEach(cat=>{
+let el=document.getElementById(cat+"Grid");
+let filtered=products[cat].filter(p=>p.toLowerCase().includes(val));
+renderCat(cat,el,filtered);
+});
+});
+function renderCat(cat,el,list){
+el.innerHTML="";
+list.forEach((name,i)=>{
+el.innerHTML+=`
+<div class="card">
+<img src="https://via.placeholder.com/300x200?text=${name}">
+<h3>${name}</h3>
+<p class="price">$${20+i}</p>
+<button class="btn small" onclick="addToCart('${name}',${20+i})">Add ✚</button>
+</div>`;
+});
+}
+function explore(cat){window.location.href=`${cat}-explore.html`}
+
+// Dropdown click
+const catToggle = document.getElementById('catToggle');
+const catMenu = document.getElementById('catMenu');
+catToggle.addEventListener('click', e => {
+  e.preventDefault();
+  catMenu.classList.toggle('show');
+});
+
+// Mobile dropdown
+const catToggleMobile = document.getElementById('catToggleMobile');
+const catMenuMobile = document.getElementById('catMenuMobile');
+catToggleMobile.addEventListener('click', e => {
+  e.preventDefault();
+  catMenuMobile.classList.toggle('show');
+});
+
+// Hamburger toggle
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', ()=>{
+  mobileMenu.classList.toggle('show');
+});
+
+// Close dropdown if click outside
+document.addEventListener('click', e => {
+  if(!catToggle.contains(e.target) && !catMenu.contains(e.target)){
+    catMenu.classList.remove('show');
+  }
+  if(!catToggleMobile.contains(e.target) && !catMenuMobile.contains(e.target)){
+    catMenuMobile.classList.remove('show');
+  }
+  if(!hamburger.contains(e.target) && !mobileMenu.contains(e.target)){
+    mobileMenu.classList.remove('show');
+  }
+});
+</script>
+
+</body>
+</html>

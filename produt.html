@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Compare Products | LUMORA Beauty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="index.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f6f3ff;color:#333}
+
+/* Header */
+.header{text-align:center;padding:50px 20px}
+.header h1{font-size:40px;color:#7b2cbf}
+.header p{font-size:14px;opacity:.8;margin-top:6px}
+
+/* Section Title - centered */
+.category-title{
+  max-width:1400px;
+  margin:50px auto 20px;
+  padding:0 20px;
+  font-size:22px;
+  color:#7b2cbf;
+  font-weight:500;
+  text-align:center;
+}
+
+/* Grid */
+.products{
+  max-width:1400px;
+  margin:auto;
+  padding:0 20px 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:25px;
+  justify-items:center; /* center cards horizontally */
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  position:relative;
+  transition:.3s;
+  width:100%;
+  max-width:250px;
+}
+.card:hover{transform:translateY(-6px)}
+
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.cat{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:#f1e9ff;
+  color:#7b2cbf;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.card input{
+  position:absolute;
+  top:15px;
+  right:15px;
+  transform:scale(1.4);
+}
+
+.card h4{
+  font-size:15px;
+  margin:10px 0 5px;
+  color:#7b2cbf;
+  text-align:center;
+}
+
+.benefit{
+  font-size:13px;
+  opacity:.85;
+  text-align:center;
+}
+
+.price{
+  margin-top:8px;
+  font-weight:600;
+  font-size:14px;
+  text-align:center;
+}
+
+/* Compare Button */
+.compare-btn{text-align:center;margin:40px}
+.compare-btn button{
+  padding:15px 45px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#9d4edd,#7b2cbf);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Compare Table */
+.compare-box{
+  max-width:1400px;
+  margin:40px auto;
+  padding:20px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  display:none;
+  overflow-x:auto;
+}
+
+table{width:100%;border-collapse:collapse}
+th,td{
+  border:1px solid #eee;
+  padding:14px;
+  font-size:14px;
+  text-align:center;
+}
+th{
+  background:#f1e9ff;
+  color:#7b2cbf;
+}
+
+@media(max-width:768px){
+  .products{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LUMORA</div>
+
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+      <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggle">Categories ▾</a>
+      <div class="dropdown-menu" id="catMenu">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggleMobile">Categories <i class="fa-solid fa-equals"></i></a>
+      <div class="dropdown-menu" id="catMenuMobile">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search products">
+  </div>
+
+  <div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</header>
+
+<div class="header">
+  <h1>Compare Products</h1>
+  <p>Select any products & compare benefits instantly</p>
+</div>
+
+<!-- SKINCARE -->
+<div class="category-title">Skincare</div>
+<div class="products" id="skincareList"></div>
+
+<!-- HAIR -->
+<div class="category-title">Hair Care</div>
+<div class="products" id="hairList"></div>
+
+<!-- LIP -->
+<div class="category-title">Lip Care</div>
+<div class="products" id="lipList"></div>
+
+<!-- BODY -->
+<div class="category-title">Body Care</div>
+<div class="products" id="bodyList"></div>
+
+<div class="compare-btn">
+  <button onclick="compare()">Compare Selected</button>
+</div>
+
+<div class="compare-box" id="compareBox">
+  <table id="compareTable"></table>
+</div>
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="produt.html">Product Compare</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h4>Categories</h4>
+<a href="skincare.html">Skincare</a>
+<a href="haircare.html">Haircare</a>
+<a href="lip .html">Lip Care</a>
+<a href="body.html">Body Care</a>
+</div>
+<div>
+<h4>Support</h4>
+<a href="#">FAQ</a>
+<a href="#">Shipping</a>
+<a href="#">Returns</a>
+</div>
+<div>
+<h4>Follow Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Pinterest</a>
+</div>
+</div>
+<p class="copy">© 2025 Lumora Beauty. All rights reserved.</p>
+</footer>
+<script>
+/* ================= ALL PRODUCTS WITH BENEFITS ================= */
+const products = [
+  /* SKINCARE */
+  {category:"Skincare", name:"Vitamin C Brightening Serum", price:28, image:"img/vitamin c.jpg", benefit:"Brightens skin, reduces dullness & boosts glow"},
+  {category:"Skincare", name:"Hyaluronic Acid Hydration Serum", price:32, image:"img/hyaluronic.jpg", benefit:"Deep hydration & plumps dry skin"},
+  {category:"Skincare", name:"Niacinamide Glow Booster", price:26, image:"img/niacinamide.jpg", benefit:"Minimizes pores & improves skin texture"},
+  {category:"Skincare", name:"Gentle Foaming Face Cleanser", price:18, image:"img/cleanser.jpg", benefit:"Removes dirt without drying skin"},
+  {category:"Skincare", name:"Hydrating Cream Cleanser", price:20, image:"img/cream.jpg", benefit:"Cleanses while maintaining moisture"},
+  {category:"Skincare", name:"Daily Exfoliating Face Scrub", price:22, image:"img/scrub.jpg", benefit:"Removes dead skin & smooths complexion"},
+  {category:"Skincare", name:"Overnight Repair Night Cream", price:36, image:"img/night.jpg", benefit:"Repairs skin barrier overnight"},
+  {category:"Skincare", name:"Ultra Moisturizing Day Cream", price:30, image:"img/day.jpg", benefit:"Long-lasting hydration & softness"},
+  {category:"Skincare", name:"SPF 50+ Sunscreen Lotion", price:24, image:"img/sunscreen50.jpg", benefit:"Protects skin from harmful UV rays"},
+  {category:"Skincare", name:"Mineral Sunscreen SPF 30", price:26, image:"img/sunscreen30.jpg", benefit:"Gentle sun protection for sensitive skin"},
+  {category:"Skincare", name:"Soothing Aloe Vera Gel", price:16, image:"img/aloe.jpg", benefit:"Calms irritated & sunburned skin"},
+  {category:"Skincare", name:"Charcoal Detox Face Mask", price:21, image:"img/mask.jpg", benefit:"Detoxifies pores & removes impurities"},
+  {category:"Skincare", name:"Clay Purifying Mask", price:23, image:"img/mask1.jpg", benefit:"Controls oil & deeply cleans skin"},
+  {category:"Skincare", name:"Anti-Aging Retinol Serum", price:38, image:"img/retinol.jpg", benefit:"Reduces fine lines & wrinkles"},
+  {category:"Skincare", name:"Under Eye Dark Circle Cream", price:19, image:"img/eye.jpg", benefit:"Brightens under-eye area"},
+  {category:"Skincare", name:"Rose Water Facial Toner", price:15, image:"img/rose.jpg", benefit:"Refreshes & balances skin pH"},
+  {category:"Skincare", name:"Green Tea Balancing Toner", price:17, image:"img/green.jpg", benefit:"Controls oil & soothes skin"},
+  {category:"Skincare", name:"Hydrating Sheet Mask Pack", price:14, image:"img/sheet.jpg", benefit:"Instant hydration & glow"},
+  {category:"Skincare", name:"Peptide Firming Serum", price:40, image:"img/peptide.jpg", benefit:"Improves elasticity & firmness"},
+  {category:"Skincare", name:"Vitamin E Nourishing Cream", price:27, image:"img/vitamine.jpg", benefit:"Nourishes & repairs dry skin"},
+  {category:"Skincare", name:"Brightening Face Essence", price:29, image:"img/essence.jpg", benefit:"Boosts radiance & smoothness"},
+  {category:"Skincare", name:"Skin Barrier Repair Moisturizer", price:34, image:"img/barrier.jpg", benefit:"Strengthens skin barrier"},
+  {category:"Skincare", name:"Daily Glow Face Oil", price:31, image:"img/face-oil.jpg", benefit:"Adds healthy glow & softness"},
+  {category:"Skincare", name:"Cucumber Cooling Face Gel", price:18, image:"img/cucumber.jpg", benefit:"Cools & refreshes tired skin"},
+  {category:"Skincare", name:"Deep Clean Pore Minimizer", price:25, image:"img/pore.jpg", benefit:"Tightens pores & smooths skin"},
+  
+  /* HAIR */
+  {category:"Hair", name:"Nourishing Hair Oil", price:22, image:"img/hair oil.jpg", benefit:"Strengthens roots & adds shine"},
+  {category:"Hair", name:"Anti Hair Fall Shampoo", price:24, image:"img/shampoo.jpg", benefit:"Reduces hair fall & breakage"},
+  {category:"Hair", name:"Keratin Smooth Conditioner", price:26, image:"img/conditioner.jpg", benefit:"Smoothens & detangles hair"},
+  {category:"Hair", name:"Repair & Shine Hair Mask", price:28, image:"img/hair mask.jpg", benefit:"Deep repairs damaged hair"},
+  {category:"Hair", name:"Onion Growth Hair Serum", price:30, image:"img/hair serum.jpg", benefit:"Promotes hair growth"},
+  {category:"Hair", name:"Anti-Dandruff Shampoo", price:23, image:"img/dandruff.jpg", benefit:"Removes dandruff & itchiness"},
+  {category:"Hair", name:"Leave-In Hair Cream", price:25, image:"img/leave.jpg", benefit:"Softens & protects hair"},
+  {category:"Hair", name:"Heat Protection Hair Spray", price:27, image:"img/spray.jpg", benefit:"Protects hair from heat damage"},
+  {category:"Hair", name:"Biotin Strengthening Shampoo", price:26, image:"img/biotin shampoo.jpg", benefit:"Strengthens weak hair"},
+  {category:"Hair", name:"Argan Oil Repair Conditioner", price:28, image:"img/hair conditioner.jpg", benefit:"Repairs damaged hair & adds shine"},
+  {category:"Hair", name:"Scalp Detox Scrub", price:24, image:"img/scrub.jpg", benefit:"Removes buildup & revitalizes scalp"},
+  {category:"Hair", name:"Coconut Milk Hair Mask", price:29, image:"img/coconut mask.jpg", benefit:"Deeply nourishes & strengthens hair"},
+  {category:"Hair", name:"Anti-Frizz Hair Serum", price:31, image:"img/frizz serum.jpg", benefit:"Controls frizz & flyaways"},
+  {category:"Hair", name:"Volumizing Hair Spray", price:22, image:"img/volume spray.jpg", benefit:"Adds body & volume"},
+  {category:"Hair", name:"Herbal Growth Shampoo", price:25, image:"img/herbal shampoo.jpg", benefit:"Promotes healthy hair growth"},
+  {category:"Hair", name:"Protein Repair Hair Cream", price:27, image:"img/protein cream.jpg", benefit:"Repairs & strengthens hair"},
+  {category:"Hair", name:"Aloe Vera Cooling Hair Gel", price:21, image:"img/aloe cream.jpg", benefit:"Soothes scalp & refreshes hair"},
+  {category:"Hair", name:"Charcoal Scalp Cleanser", price:26, image:"img/charcoal scalp.jpg", benefit:"Cleanses & detoxifies scalp"},
+  {category:"Hair", name:"Intense Damage Repair Serum", price:34, image:"img/damage hair.jpg", benefit:"Repairs severely damaged hair"},
+  {category:"Hair", name:"Silk Smooth Hair Mist", price:23, image:"img/hair mist.jpg", benefit:"Adds shine & smoothness"},
+  {category:"Hair", name:"Onion & Black Seed Oil", price:28, image:"img/onion oil.jpg", benefit:"Strengthens & nourishes hair"},
+  {category:"Hair", name:"Daily Moisture Hair Lotion", price:24, image:"img/hair lotion.jpg", benefit:"Provides daily hydration"},
+  {category:"Hair", name:"Keratin Therapy Hair Mask", price:32, image:"img/keratin mask.jpg", benefit:"Repairs & strengthens hair"},
+  {category:"Hair", name:"Split End Repair Serum", price:29, image:"img/split end.jpg", benefit:"Repairs split ends"},
+  {category:"Hair", name:"Cooling Mint Scalp Tonic", price:26, image:"img/tonic.jpg", benefit:"Refreshes scalp & hair"},
+
+  /* LIP */
+  {category:"Lip", name:"Hydrating Lip Balm", price:10, image:"img/lip balm.jpg", benefit:"Keeps lips soft & moisturized"},
+  {category:"Lip", name:"Shea Butter Lip Balm", price:12, image:"img/shea lip.jpg", benefit:"Deep nourishment for dry lips"},
+  {category:"Lip", name:"Vitamin E Lip Balm", price:11, image:"img/vitamin lip.jpg", benefit:"Repairs chapped lips"},
+  {category:"Lip", name:"Rose Tinted Lip Balm", price:13, image:"img/rose lip.jpg", benefit:"Adds natural color & hydration"},
+  {category:"Lip", name:"Strawberry Lip Balm", price:12, image:"img/strawberry lip.jpg", benefit:"Sweet scent & soft lips"},
+  {category:"Lip", name:"Lip Scrub Sugar Exfoliator", price:14, image:"img/lip scrub.jpg", benefit:"Removes dead skin & smooths lips"},
+  {category:"Lip", name:"Coffee Lip Scrub", price:15, image:"img/coffee lip.jpg", benefit:"Exfoliates & nourishes lips"},
+  {category:"Lip", name:"Overnight Lip Mask", price:18, image:"img/lip mask.jpg", benefit:"Intense overnight hydration"},
+  {category:"Lip", name:"Repair Lip Therapy", price:16, image:"img/lip threapy.jpg", benefit:"Repairs dry & cracked lips"},
+  {category:"Lip", name:"SPF 15 Lip Balm", price:14, image:"img/lip spf.jpg", benefit:"Protects lips from UV rays"},
+  {category:"Lip", name:"Tinted Lip Gloss", price:17, image:"img/lip gloss.jpg", benefit:"Adds shine & light color"},
+  {category:"Lip", name:"Moisture Lock Lip Cream", price:15, image:"img/lip cream.jpg", benefit:"Locks in moisture for hours"},
+  {category:"Lip", name:"Honey Infused Lip Balm", price:13, image:"img/honey lip.jpg", benefit:"Softens & nourishes with honey"},
+  {category:"Lip", name:"Aloe Vera Lip Gel", price:12, image:"img/aloe lip.jpg", benefit:"Soothes & hydrates lips"},
+  {category:"Lip", name:"Mint Cooling Lip Balm", price:11, image:"img/mint lip.jpg", benefit:"Cooling sensation & hydration"},
+  {category:"Lip", name:"Lip Repair Serum", price:19, image:"img/lip serum.jpg", benefit:"Repairs & revitalizes lips"},
+  {category:"Lip", name:"Berry Lip Mask", price:18, image:"img/berry lip.jpg", benefit:"Hydrates & adds berry flavor"},
+  {category:"Lip", name:"Natural Nude Lip Balm", price:10, image:"img/nude lip balm.jpg", benefit:"Subtle color & hydration"},
+  {category:"Lip", name:"Lip Softening Butter", price:16, image:"img/lip butter.jpg", benefit:"Softens & nourishes lips deeply"},
+  {category:"Lip", name:"Coconut Lip Balm", price:12, image:"img/coconut lip.jpg", benefit:"Hydrates with coconut oil"},
+  {category:"Lip", name:"Glossy Shine Lip Oil", price:20, image:"img/lip oil.jpg", benefit:"Adds shine & moisture"},
+  {category:"Lip", name:"Lip Brightening Balm", price:15, image:"img/bright lip.jpg", benefit:"Brightens dull lips"},
+  {category:"Lip", name:"Pomegranate Lip Balm", price:13, image:"img/pomegranate lip.jpg", benefit:"Softens & nourishes with antioxidants"},
+  {category:"Lip", name:"Lip Plumping Gloss", price:21, image:"img/plump gloss.jpg", benefit:"Plumps & adds shine"},
+  {category:"Lip", name:"Daily Care Lip Lotion", price:14, image:"img/lip lotion.jpg", benefit:"Daily hydration & softness"},
+
+  /* BODY */
+  {category:"Body", name:"Moisturizing Body Lotion", price:22, image:"img/lotion.jpg", benefit:"All-day moisture & softness"},
+  {category:"Body", name:"Cocoa Butter Body Cream", price:26, image:"img/body cream.jpg", benefit:"Deep nourishment for dry skin"},
+  {category:"Body", name:"Hydrating Body Wash", price:20, image:"img/body wash.jpg", benefit:"Cleans & hydrates skin"},
+  {category:"Body", name:"Refreshing Shower Gel", price:18, image:"img/shower gel.jpg", benefit:"Energizes & refreshes skin"},
+  {category:"Body", name:"Vitamin E Body Oil", price:24, image:"img/body oil.jpg", benefit:"Nourishes & softens skin"},
+  {category:"Body", name:"Shea Butter Body Butter", price:28, image:"img/body butter.jpg", benefit:"Intense hydration & smooth skin"},
+  {category:"Body", name:"Exfoliating Body Scrub", price:23, image:"img/body scrub.jpg", benefit:"Removes dead skin & smooths body"},
+  {category:"Body", name:"Coffee Body Scrub", price:25, image:"img/coffee body.jpg", benefit:"Invigorates skin & exfoliates"},
+  {category:"Body", name:"Aloe Vera Body Gel", price:19, image:"img/body gel.jpg", benefit:"Soothes & cools irritated skin"},
+  {category:"Body", name:"Soothing Body Yogurt", price:21, image:"img/body yougert.jpg", benefit:"Lightweight hydration & softness"},
+  {category:"Body", name:"SPF 30 Body Sunscreen", price:24, image:"img/body sunscreen.jpg", benefit:"Protects body skin from UV rays"},
+  {category:"Body", name:"Relaxing Body Mist", price:22, image:"img/after sun.jpg", benefit:"Refreshes & relaxes skin"},
+  {category:"Body", name:"Coconut Body Butter", price:26, image:"img/coconut body.jpg", benefit:"Softens & nourishes with coconut oil"},
+  {category:"Body", name:"Cooling Body Lotion", price:23, image:"img/cooling body.jpg", benefit:"Cools & refreshes skin"},
+  {category:"Body", name:"Repair Body Cream", price:28, image:"img/repair body.jpg", benefit:"Repairs dry & rough skin"},
+  {category:"Body", name:"Daily Moisture Lotion", price:20, image:"img/daily lotion.jpg", benefit:"Provides daily hydration"},
+  {category:"Body", name:"Herbal Body Oil", price:24, image:"img/herbal body.jpg", benefit:"Nourishes & softens skin"},
+  {category:"Body", name:"Body Firming Cream", price:30, image:"img/firming body.jpg", benefit:"Improves skin elasticity"},
+  {category:"Body", name:"Vanilla Body Lotion", price:22, image:"img/vanilla body.jpg", benefit:"Hydrates & leaves gentle scent"},
+  {category:"Body", name:"Berry Body Butter", price:26, image:"img/berry body.jpg", benefit:"Nourishes & softens with berry extracts"},
+  
+];
+
+/* ================= RENDER PRODUCTS BY CATEGORY ================= */
+function renderCategory(listId, category){
+  const container = document.getElementById(listId);
+  products.filter(p=>p.category.toLowerCase()===category.toLowerCase()).forEach((p)=>{
+    container.innerHTML += `
+      <div class="card">
+        <span class="cat">${p.category}</span>
+        <input type="checkbox" data-i="${products.indexOf(p)}">
+        <img src="${p.image}">
+        <h4>${p.name}</h4>
+        <div class="benefit">${p.benefit}</div>
+        <div class="price">$${p.price}</div>
+      </div>`;
+  });
+}
+
+renderCategory("skincareList","Skincare");
+renderCategory("hairList","Hair");
+renderCategory("lipList","Lip");
+renderCategory("bodyList","Body");
+
+/* ================= COMPARE FUNCTION ================= */
+function compare(){
+  const selected = document.querySelectorAll("input[type='checkbox']:checked");
+  if(selected.length < 2){
+    alert("Select at least 2 products to compare");
+    return;
+  }
+
+  let table = `
+    <tr>
+      <th>Feature</th>
+      ${[...selected].map(s=>`<th>${products[s.dataset.i].name}</th>`).join("")}
+    </tr>
+    <tr>
+      <td>Category</td>
+      ${[...selected].map(s=>`<td>${products[s.dataset.i].category}</td>`).join("")}
+    </tr>
+    <tr>
+      <td>Benefit</td>
+      ${[...selected].map(s=>`<td>${products[s.dataset.i].benefit}</td>`).join("")}
+    </tr>
+    <tr>
+      <td>Price</td>
+      ${[...selected].map(s=>`<td>$${products[s.dataset.i].price}</td>`).join("")}
+    </tr>
+  `;
+
+  document.getElementById("compareTable").innerHTML = table;
+  document.getElementById("compareBox").style.display="block";
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

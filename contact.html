@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us | LUMORA Beauty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="index.css">
+<script src="index.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:linear-gradient(120deg,#fdf0ff,#f8f4ff);
+}
+
+/* Wrapper */
+.contact-wrapper{
+  max-width:1200px;
+  margin:60px auto;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:30px;
+}
+
+/* LEFT SIDE */
+.left-panel{
+  background:linear-gradient(135deg,#9d4edd,#c77dff);
+  padding:50px;
+  border-radius:18px;
+  color:#fff;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.left-panel h2{
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.left-panel p{
+  font-size:14px;
+  line-height:1.9;
+  opacity:.95;
+}
+
+/* Info Cards */
+.info-grid{
+  margin-top:35px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.info-card{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  padding:20px;
+  border-radius:14px;
+  font-size:14px;
+}
+
+.info-card strong{
+  display:block;
+  font-size:13px;
+  opacity:.9;
+  margin-bottom:6px;
+}
+
+/* Map */
+.map-box{
+  margin-top:30px;
+  border-radius:14px;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,.25);
+}
+
+/* RIGHT SIDE */
+.right-panel{
+  background:#fff;
+  border-radius:18px;
+  padding:45px;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.right-panel h3{
+  font-size:28px;
+  margin-bottom:25px;
+  color:#333;
+}
+
+.field{
+  margin-bottom:18px;
+}
+
+.field input,
+.field textarea{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  font-size:14px;
+  transition:.3s;
+}
+
+.field input:focus,
+.field textarea:focus{
+  border-color:#9d4edd;
+  box-shadow:0 0 0 4px rgba(157,78,221,.15);
+  outline:none;
+}
+
+textarea{
+  height:120px;
+  resize:none;
+}
+
+.error{
+  font-size:12px;
+  color:#e63946;
+  margin-top:5px;
+  display:none;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#9d4edd,#7b2cbf);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(157,78,221,.4);
+}
+
+.success{
+  display:none;
+  margin-top:20px;
+  padding:16px;
+  background:#e7f9ef;
+  color:#1b7f4d;
+  border-radius:12px;
+  text-align:center;
+  font-size:14px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .contact-wrapper{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LUMORA</div>
+
+  <nav id="navLinks">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+      <a href="produt.html">Products Compare</a>
+    <div class="dropdown">
+      <a href="#" id="catToggle">Categories ▾</a>
+      <div class="dropdown-menu" id="catMenu">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <div class="dropdown">
+      <a href="#" id="catToggleMobile">Categories <i class="fa-solid fa-equals"></i></a>
+      <div class="dropdown-menu" id="catMenuMobile">
+        <a href="skincare.html">Skincare</a>
+        <a href="haircare.html">Haircare</a>
+        <a href="lip .html">Lip Care</a>
+        <a href="body.html">Body Care</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search products">
+  </div>
+
+  <div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</header>
+<div class="contact-wrapper">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <h2>Contact LUMORA</h2>
+    <p>
+      Experience premium beauty support.  
+      We’re here to assist you with orders, products & collaborations.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <strong>Email</strong>
+        support@lumorabeauty.com
+      </div>
+      <div class="info-card">
+        <strong>Phone</strong>
+        +92 319 2945306
+      </div>
+      <div class="info-card">
+        <strong>Working Hours</strong>
+        Mon – Sat (10am – 7pm)
+      </div>
+      <div class="info-card">
+        <strong>Support</strong>
+        24/7 Online Assistance
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-box">
+      <iframe 
+        src="https://www.google.com/maps?q=Pakistan&output=embed"
+        width="100%" height="250"
+        style="border:0;" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <h3>Send Us a Message</h3>
+
+    <form id="contactForm">
+
+      <div class="field">
+        <input type="text" id="name" placeholder="Your Name">
+        <div class="error" id="nameError">Only alphabets allowed (min 3 letters)</div>
+      </div>
+
+      <div class="field">
+        <input type="email" id="email" placeholder="Your Email">
+        <div class="error" id="emailError">Enter a valid email</div>
+      </div>
+
+      <div class="field">
+        <input type="text" id="phone" placeholder="Phone Number">
+        <div class="error" id="phoneError">Only digits allowed (10–15)</div>
+      </div>
+
+      <div class="field">
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <div class="error" id="msgError">Minimum 10 characters required</div>
+      </div>
+
+      <button type="submit">Send Message</button>
+
+      <div class="success" id="successMsg">
+        🌸 Thank you! Our team will contact you shortly.
+      </div>
+
+    </form>
+  </div>
+  </div>
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Quick Links</h4>
+<a href="#">Home</a>
+<a href="#">Shop</a>
+<a href="produt.html">Product Compare</a>
+<a href="#">Contact</a>
+</div>
+<div>
+<h4>Categories</h4>
+<a href="#skin">Skincare</a>
+<a href="#hair">Haircare</a>
+<a href="#lip">Lip Care</a>
+<a href="#body">Body Care</a>
+</div>
+<div>
+<h4>Support</h4>
+<a href="#">FAQ</a>
+<a href="#">Shipping</a>
+<a href="#">Returns</a>
+</div>
+<div>
+<h4>Follow Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Pinterest</a>
+</div>
+</div>
+<p class="copy">© 2025 Lumora Beauty. All rights reserved.</p>
+</footer>
+
+
+<script>
+const form = document.getElementById("contactForm");
+
+const nameRegex = /^[A-Za-z ]{3,}$/;
+const emailRegex = /^[^ ]+@[^ ]+\.[a-z]{2,}$/;
+const phoneRegex = /^[0-9]{10,15}$/;
+
+function validate(id, regex){
+  const input = document.getElementById(id);
+  const error = document.getElementById(id+"Error");
+
+  if(regex.test(input.value)){
+    error.style.display="none";
+    return true;
+  }else{
+    error.style.display="block";
+    return false;
+  }
+}
+
+document.getElementById("name").oninput = ()=>validate("name",nameRegex);
+document.getElementById("email").oninput = ()=>validate("email",emailRegex);
+document.getElementById("phone").oninput = ()=>validate("phone",phoneRegex);
+document.getElementById("message").oninput = ()=>{
+  document.getElementById("msgError").style.display =
+  document.getElementById("message").value.length >= 10 ? "none":"block";
+};
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+
+  if(
+    validate("name",nameRegex) &&
+    validate("email",emailRegex) &&
+    validate("phone",phoneRegex) &&
+    document.getElementById("message").value.length >= 10
+  ){
+    document.getElementById("successMsg").style.display="block";
+    form.reset();
+
+    setTimeout(()=>{
+      document.getElementById("successMsg").style.display="none";
+    },4000);
+  }
+});
+</script>
+
+</body>
+</html>
